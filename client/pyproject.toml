@@ -15,5 +15,12 @@ dependencies = ["PyYAML>=6,<7"]
 [project.optional-dependencies]
 observations = ["PyJWT[crypto]==2.15.1"]
 
+[project.urls]
+Homepage = "https://atraxis.io/#atropos"
+Documentation = "https://github.com/decryptus/atropos/blob/main/client/README.md"
+Source = "https://github.com/decryptus/atropos"
+Changelog = "https://github.com/decryptus/atropos/releases"
+Issues = "https://github.com/decryptus/atropos/issues"
+
 [tool.setuptools.packages.find]
 include = ["atropos_client*"]
