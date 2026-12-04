@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,9 @@ class PyPIPromotionTests(unittest.TestCase):
         self.assertEqual(len(manifest['files']), 6)
         self.assertEqual(len(pypi.archives(manifest, 'engine')), 2)
         self.assertEqual(len(pypi.archives(manifest, 'client')), 2)
-        self.assertEqual(manifest['release_commit'], '0faa6ba957f9d894dda53a186a3705e508f5bb10')
+        self.assertRegex(manifest['release_commit'], r'^[0-9a-f]{40}$')
+        self.assertEqual(manifest['version'], tomllib.loads((ROOT / 'pyproject.toml').read_text())['project']['version'])
+        self.assertEqual(manifest['tag'], 'v' + manifest['version'])
 
     def test_tampered_or_symlinked_assets_are_rejected_before_staging(self):
         manifest = json.loads(pypi.MANIFEST.read_bytes())
