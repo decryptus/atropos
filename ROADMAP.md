@@ -9,9 +9,13 @@ direction, not a release-date or production-readiness commitment.
 Engine and client 1.0.7 are prepared with HTTPdis 0.7.2 and the refreshed pinned
 Python 3.12 image. Engine/client runtime changes are limited to version constants;
 verified HTTPdis wheel modules are byte-identical to 0.7.1. Storage, rules and
-workflow formats remain unchanged. Current release checks and publication are
-pending; GitHub, PyPI, Docker Hub and atraxis.io must be verified before delivery
-is complete. See [1.0.7 release notes](docs/releases/1.0.7.md).
+workflow formats remain unchanged. The [GitHub release](https://github.com/decryptus/atropos/releases/tag/v1.0.7),
+engine and client packages on PyPI, and `decryptus/atropos:1.0.7` on Docker Hub
+are published. The registry descriptions and atraxis.io FR/EN pages and interactive
+demo show the published release. All required release checks passed; registry
+archives match the exact tested GitHub assets and the pulled image passed installed
+acceptance. Existing pilot services and consumer pins remain separately qualified;
+this publication does not migrate them. See [1.0.7 release notes](docs/releases/1.0.7.md).
 
 ## 1.0.6 Packaging maintenance
 
