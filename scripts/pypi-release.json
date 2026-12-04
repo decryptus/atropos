@@ -1,0 +1,17 @@
+{
+  "version": "1.0.7",
+  "tag": "v1.0.7",
+  "release_commit": "974db065a4c1a3c8500611891fe4da53b0815df3",
+  "packages": {
+    "engine": "atraxis-atropos",
+    "client": "atropos-client"
+  },
+  "files": {
+    "atraxis_atropos-1.0.7-py3-none-any.whl": "7cd15a9c1a90a6b56266e93494d8a4eb24a2c457a0571b718e7aceda952e1396",
+    "atraxis_atropos-1.0.7.tar.gz": "bb3ceb3d2377eb0a0ad46c5ce302233eed4fad3d496adfd0fbdf329a7e7cbffd",
+    "atropos_client-1.0.7-py3-none-any.whl": "a38527f116a7f481c0e73846cb9e95e51e5e299b78150dc0845329c2ee63aecb",
+    "atropos_client-1.0.7.tar.gz": "32fcba5775ad1ea7ac366e6c627aa8358107fd4abc8735dcdfdb9d279bd2ed6f",
+    "release-provenance.json": "4ec11078511c0795b3c0a98576595f5396404c0a888ae5153dd666ba85fbdc28",
+    "SHA256SUMS": "fdcb03c104523ee5ee5299fd9216e643620f886e6659708e0d634d0687a39f13"
+  }
+}

@@ -29,13 +29,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.0.6 --repo decryptus/atropos --dir pypi-source
-          gh api repos/decryptus/atropos/releases/tags/v1.0.6 > pypi-release.json
-          gh api repos/decryptus/atropos/git/ref/tags/v1.0.6 > pypi-tag.json
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          test "$(jq -er .version scripts/pypi-release.json)" = "$version"
+          gh release download "v$version" --repo decryptus/atropos --dir pypi-source
+          gh api "repos/decryptus/atropos/releases/tags/v$version" > pypi-release.json
+          gh api "repos/decryptus/atropos/git/ref/tags/v$version" > pypi-tag.json
           python scripts/prepare-pypi.py
       - name: Identify verified release source
         id: stable
-        run: echo "commit=$(jq -er '.release_commit' scripts/pypi-1.0.6.json)" >> "$GITHUB_OUTPUT"
+        run: echo "commit=$(jq -er '.release_commit' scripts/pypi-release.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
           ref: ${{ steps.stable.outputs.commit }}
@@ -49,14 +51,15 @@ jobs:
         env:
           ATROPOS_ACCEPTANCE_SOURCE: ${{ github.workspace }}/stable-source
         run: |
+          version=$(jq -er .version scripts/pypi-release.json)
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libmagic1
           for role in engine client service; do
             python -m venv "$RUNNER_TEMP/pypi-$role"
           done
-          "$RUNNER_TEMP/pypi-engine/bin/pip" install pypi-source/atraxis_atropos-1.0.6-py3-none-any.whl
-          "$RUNNER_TEMP/pypi-client/bin/pip" install pypi-source/atropos_client-1.0.6-py3-none-any.whl
-          "$RUNNER_TEMP/pypi-service/bin/pip" install 'pypi-source/atropos_client-1.0.6-py3-none-any.whl[observations]' 'pypi-source/atraxis_atropos-1.0.6-py3-none-any.whl[service]'
+          "$RUNNER_TEMP/pypi-engine/bin/pip" install pypi-source/atraxis_atropos-${version}-py3-none-any.whl
+          "$RUNNER_TEMP/pypi-client/bin/pip" install pypi-source/atropos_client-${version}-py3-none-any.whl
+          "$RUNNER_TEMP/pypi-service/bin/pip" install "pypi-source/atropos_client-${version}-py3-none-any.whl[observations]" "pypi-source/atraxis_atropos-${version}-py3-none-any.whl[service]"
           cd "$RUNNER_TEMP"
           for role in engine client service; do
             "$RUNNER_TEMP/pypi-$role/bin/python" -m pip check
