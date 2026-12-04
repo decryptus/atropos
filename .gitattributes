@@ -13,3 +13,11 @@
 /service_tests/ export-ignore
 /sql_tests/ export-ignore
 /sql_tls_tests/ export-ignore
+/scripts/ export-ignore
+/docs/contributor/ export-ignore
+/docs/releases/*-qualification.json export-ignore
+/Dockerfile export-ignore
+/docker/check-image.py export-ignore
+/docker/release.py export-ignore
+/docker/tests/ export-ignore
+/docker/locks/ export-ignore
