@@ -6,18 +6,21 @@ import re
 import shutil
 import tomllib
 
+STABLE_VERSION = re.compile(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)')
+
 
 def prepare(root: Path) -> None:
     projects = [tomllib.loads((root / p).read_text())['project']
                 for p in ('pyproject.toml', 'client/pyproject.toml')]
     packages = {p['name']: p['version'] for p in projects}
-    expected_packages = {'atraxis-atropos': '1.0.6', 'atropos-client': '1.0.6'}
-    if packages != expected_packages:
+    version = projects[0]['version']
+    expected_packages = {'atraxis-atropos': version, 'atropos-client': version}
+    if not STABLE_VERSION.fullmatch(version) or packages != expected_packages:
         raise ValueError('stable_package_versions_required')
-    if 'atropos-client[observations]==1.0.6' not in projects[0]['optional-dependencies']['service']:
+    if f'atropos-client[observations]=={version}' not in projects[0]['optional-dependencies']['service']:
         raise ValueError('matching_service_client_required')
-    qualification = json.loads((root / 'docs/releases/1.0.6-qualification.json').read_text())
-    if (qualification.get('schema') != 1 or qualification.get('version') != '1.0.6'
+    qualification = json.loads((root / f'docs/releases/{version}-qualification.json').read_text())
+    if (qualification.get('schema') != 1 or qualification.get('version') != version
             or qualification.get('packages') != packages
             or qualification.get('gates') != {'G1': 'closed', 'G2': 'closed', 'G3': 'closed'}
             or qualification.get('support_matrix') != 'docs/user/v1.0.md'
@@ -39,8 +42,8 @@ def prepare(root: Path) -> None:
             or manifest.get('source_tree') != evidence['source_tree']
             or manifest.get('packages') != packages):
         raise ValueError('package_identity_mismatch')
-    names = {'dist/atraxis_atropos-1.0.6-py3-none-any.whl', 'dist/atraxis_atropos-1.0.6.tar.gz',
-             'client/dist/atropos_client-1.0.6-py3-none-any.whl', 'client/dist/atropos_client-1.0.6.tar.gz'}
+    names = {f'dist/atraxis_atropos-{version}-py3-none-any.whl', f'dist/atraxis_atropos-{version}.tar.gz',
+             f'client/dist/atropos_client-{version}-py3-none-any.whl', f'client/dist/atropos_client-{version}.tar.gz'}
     actual = {str(p.relative_to(download)) for d in ('dist', 'client/dist')
               for p in (download / d).iterdir()}
     if set(manifest['files']) != names or actual != names:
@@ -56,13 +59,13 @@ def prepare(root: Path) -> None:
     assets.mkdir(exist_ok=False)
     for name in sorted(names):
         shutil.copyfile(download / name, assets / Path(name).name)
-    evidence.update(version='1.0.6', packages=packages, package_manifest=manifest,
+    evidence.update(version=version, packages=packages, package_manifest=manifest,
                     operational_qualification=qualification, operational_gates_closed=True,
                     prerelease=False, registry_publication=False)
     (assets / 'release-provenance.json').write_text(json.dumps(evidence, indent=2) + '\n')
     checksums = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(assets.iterdir())]
     (assets / 'SHA256SUMS').write_text(''.join(checksums))
-    print('Verified exact engine/client archives and bounded operational qualification: 1.0.6')
+    print(f'Verified exact engine/client archives and bounded operational qualification: {version}')
 
 
 if __name__ == '__main__':
