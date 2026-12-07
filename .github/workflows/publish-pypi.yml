@@ -1,17 +1,17 @@
-name: Publish existing Atropos 1.0.6 to PyPI
+name: Publish reviewed Atropos assets to PyPI
 on:
   push:
-    branches: [release/publish-pypi-1.0.6]
+    branches: [release/publish-pypi]
     paths: [.github/workflows/publish-pypi.yml]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: atropos-pypi-1.0.6
+  group: atropos-pypi
   cancel-in-progress: false
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/publish-pypi-1.0.6'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/publish-pypi'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -46,9 +46,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.0.6 --repo decryptus/atropos --dir pypi-source
-          gh api repos/decryptus/atropos/releases/tags/v1.0.6 > pypi-release.json
-          gh api repos/decryptus/atropos/git/ref/tags/v1.0.6 > pypi-tag.json
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          test "$(jq -er .version scripts/pypi-release.json)" = "$version"
+          gh release download "v$version" --repo decryptus/atropos --dir pypi-source
+          gh api "repos/decryptus/atropos/releases/tags/v$version" > pypi-release.json
+          gh api "repos/decryptus/atropos/git/ref/tags/v$version" > pypi-tag.json
           python scripts/prepare-pypi.py
           python - <<'PY'
           import json, os
@@ -110,12 +112,14 @@ jobs:
           persist-credentials: false
       - name: Verify registry bytes and installation from PyPI
         run: |
+          version=$(jq -er .version scripts/pypi-release.json)
+          export EXPECTED_VERSION="$version"
           python scripts/prepare-pypi.py --verify-registry
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libmagic1
           python -m venv "$RUNNER_TEMP/from-pypi"
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/from-pypi/bin/pip" install --index-url https://pypi.org/simple 'atraxis-atropos[service]==1.0.6' 'atropos-client[observations]==1.0.6'
+          "$RUNNER_TEMP/from-pypi/bin/pip" install --index-url https://pypi.org/simple "atraxis-atropos[service]==$version" "atropos-client[observations]==$version"
           "$RUNNER_TEMP/from-pypi/bin/pip" check
-          "$RUNNER_TEMP/from-pypi/bin/python" -c 'from importlib.metadata import version; assert version("atraxis-atropos") == version("atropos-client") == "1.0.6"'
+          "$RUNNER_TEMP/from-pypi/bin/python" -c 'import os; from importlib.metadata import version; assert version("atraxis-atropos") == version("atropos-client") == os.environ["EXPECTED_VERSION"]'
           "$RUNNER_TEMP/from-pypi/bin/atropos" --help
