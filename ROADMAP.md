@@ -4,6 +4,15 @@ Updated 4 December 2026. Atropos 1.0 is a deterministic rule and
 workflow engine, with a separately packaged API client. This roadmap is a product
 direction, not a release-date or production-readiness commitment.
 
+## HTTPdis 0.8.0 — development dependency update
+
+The service extra and source-built engine image select HTTPdis 0.8.0 with
+matching registry archive hashes and expected environment. OAuth remains an
+optional HTTPdis feature: this change adds no OAuth routes or client policy to
+Atropos. The published 1.0.7 packages/images and qualification evidence remain
+immutable. The next Atropos release still requires its own version identity,
+reviewed qualification and publication; a source merge does not replace 1.0.7.
+
 ## 1.0.7 HTTPdis maintenance
 
 Engine and client 1.0.7 are prepared with HTTPdis 0.7.2 and the refreshed pinned
