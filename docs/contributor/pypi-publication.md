@@ -1,7 +1,10 @@
-# Promote the existing 1.0.4 release to PyPI
+# Promote an existing release to PyPI
 
 The reviewed engine and client wheels/source archives already exist on the
-[GitHub release](https://github.com/decryptus/atropos/releases/tag/v1.0.4).
+GitHub release named by the immutable manifest
+[`scripts/pypi-release.json`](../../scripts/pypi-release.json) (currently
+[v1.0.7](https://github.com/decryptus/atropos/releases/tag/v1.0.7)).
+The manifest version must equal the `pyproject.toml` version.
 This workflow promotes those exact bytes. It does not rebuild packages, modify
 the stable tag, change runtime code, or deploy a service. Preparing/merging the
 workflow is not evidence of PyPI publication.
@@ -44,8 +47,8 @@ action is pinned to an inspected PyPA revision. See the official
    metadata identities. It runs Twine checks and installed-package acceptance
    outside the checkout in independent engine/client/service environments.
 2. Configure both Trusted Publishers. From Actions, explicitly dispatch
-   **Publish existing Atropos 1.0.4 to PyPI** on the current `main` branch.
-   Alternatively, advance the dedicated release/publish-pypi-1.0.4 branch to the reviewed main commit.
+   **Publish reviewed Atropos assets to PyPI** on the current `main` branch.
+   Alternatively, advance the dedicated `release/publish-pypi` branch to the reviewed main commit.
 3. The workflow requires a reviewed merged tree with successful PR promotion
    validation, re-downloads the stable assets, and checks both PyPI versions.
    It stages only missing files. Any existing file with a different digest,
@@ -62,9 +65,10 @@ action is pinned to an inspected PyPA revision. See the official
    client from PyPI in a fresh environment, checks dependencies/versions and
    runs CLI help. Inspect a failed verification before reporting success.
 
-The immutable manifest is [pypi-1.0.4.json](../../scripts/pypi-1.0.4.json).
+The immutable manifest is [pypi-release.json](../../scripts/pypi-release.json).
 It pins the previously qualified archives, provenance and checksum list.
+Manifests of earlier promotions are kept as `scripts/pypi-X.Y.Z.json`.
 The original GitHub provenance truthfully records that its publication did not
 publish to a registry; do not rewrite it. Registry delivery has its own workflow
-record. This version-specific workflow must not be reused for a future release
-without reviewing a new manifest and qualification.
+record. The workflow reads the version from the project metadata; promoting a
+future release requires reviewing a new manifest and qualification first.
