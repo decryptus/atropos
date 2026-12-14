@@ -1,5 +1,10 @@
 # Atropos user guide
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/brand/svg/atropos-logo-horizontal.svg">
+  <img src="../../assets/brand/svg/atropos-logo-horizontal-for-light.svg" alt="Atropos" width="480">
+</picture>
+
 Start with the [1.0 supported reference](v1.0.md) for versions, installation,
 qualification and upgrade limits.
 
