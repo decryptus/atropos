@@ -12,8 +12,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dockerhub-atropos
-  cancel-in-progress: false
+  # Pull requests get one group each so they never queue behind, or replace a
+  # pending, main/release run; every non-PR run keeps sharing one serial group.
+  group: dockerhub-atropos${{ github.event_name == 'pull_request' && format('-pr-{0}', github.ref) || '' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   image:
     runs-on: ubuntu-latest
