@@ -1,6 +1,6 @@
 # Atropos roadmap
 
-Updated 14 December 2026. Atropos 1.0 is a deterministic rule and
+Updated 22 December 2026. Atropos 1.0 is a deterministic rule and
 workflow engine, with a separately packaged API client. This roadmap is a product
 direction, not a release-date or production-readiness commitment.
 
