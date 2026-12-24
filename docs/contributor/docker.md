@@ -3,8 +3,9 @@
 `Dockerfile` builds Linux amd64 with the reviewed Python image, Debian snapshot
 and hashed Python archives in `docker/locks`. The dependency inventory is retained
 inside the image at `/usr/local/share/atraxis/environment.json`. These locks are
-copied from the qualified Atraxis Compose engine profile, with the stable 1.0.0
-engine/client identities. They do not make a bit-reproducible-build claim.
+copied from the qualified Atraxis Compose engine profile, with the current
+engine/client identities recorded in `docker/locks/versions.json`. They do not
+make a bit-reproducible-build claim.
 
 The Docker Hub workflow builds on PRs and main without pushing. It verifies
 non-root execution, installed source/license identity, service authentication,
