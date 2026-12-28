@@ -1,8 +1,8 @@
 # Atropos
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/svg/atropos-logo-horizontal.svg">
-  <img src="assets/brand/svg/atropos-logo-horizontal-for-light.svg" alt="Atropos" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/decryptus/atropos/main/assets/brand/svg/atropos-logo-horizontal.svg">
+  <img src="https://raw.githubusercontent.com/decryptus/atropos/main/assets/brand/svg/atropos-logo-horizontal-for-light.svg" alt="Atropos" width="640">
 </picture>
 
 **A standalone rule and workflow engine: test a decision, explicitly authorize a
@@ -38,7 +38,7 @@ separate operations.
 
 ## How the components fit together
 
-![Atropos architecture: the engine, local terminal and database are inside Atropos; Atraxis, Auton and Alertmanager are optional external software.](assets/diagrams/atropos-architecture.svg)
+![Atropos architecture: the engine, local terminal and database are inside Atropos; Atraxis, Auton and Alertmanager are optional external software.](https://raw.githubusercontent.com/decryptus/atropos/main/assets/diagrams/atropos-architecture.svg)
 
 **Inside Atropos**, the engine and local terminal read and write the configured
 persistent storage. The database cylinder holds rule versions and tests, workflow
