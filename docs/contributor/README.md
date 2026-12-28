@@ -19,7 +19,7 @@ same archives after account configuration and an explicit workflow dispatch.
 
 ## Development and validation
 
-Use Python 3.11 or 3.12 and disposable synthetic infrastructure. Install the
+Use Python 3.11, 3.12 or 3.14 and disposable synthetic infrastructure. Install the
 matching client before the service extra:
 
 ```sh
@@ -36,10 +36,12 @@ Core tests require a local `redis-server` executable. The GitHub workflows are
 the reproducible reference for optional dependencies, environment variables,
 collection guards and disposable fixtures:
 
-- Engine and client: Python 3.11/3.12, collected and executed unittest suites.
+- Engine and client: Python 3.11/3.12/3.14, collected and executed unittest suites.
 - [Installed distributions](installed-packages.md): source archives, wheels and
-  three isolated environments on Python 3.11/3.12; package provenance, dependency
+  three isolated environments on Python 3.11/3.12/3.14; package provenance, dependency
   isolation, API authentication and SQLite backup/restore outside the checkout.
+  The optional `auton` extra is not installable on Python 3.14 yet (`auton` and
+  `autond` declare `Requires-Python <3.14`), so its profile check runs on 3.11/3.12.
 - Auton recovery: service and integration tests with isolated Auton and
   Alertmanager fixtures, including uncertain-outcome reconciliation.
 - SQL servers: PostgreSQL, MySQL and MariaDB adapters and constraints.
