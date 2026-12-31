@@ -4,19 +4,16 @@ Updated 14 December 2026. Atropos 1.0 is a deterministic rule and
 workflow engine, with a separately packaged API client. This roadmap is a product
 direction, not a release-date or production-readiness commitment.
 
-## HTTPdis 0.8.1 and Sonicprobe 0.3.68 — development dependency updates
+## HTTPdis 0.8.2 and Sonicprobe 0.3.69 — development dependencies
 
-The service extra and source-built engine image select HTTPdis 0.8.1 with
-matching registry archive hashes and expected environment. OAuth remains an
-optional HTTPdis feature: this change adds no OAuth routes or client policy to
-Atropos. HTTPdis 0.8.1 only raises its optional `oauth` extra to OAuthlib 4.0.1
-(CVE-2026-49272, PYSEC-2026-4114), which Atropos does not install. The engine
-on `main` also requires Sonicprobe 0.3.68 (0.3.67 SQLite compatibility fix plus
-optional, unused AI modules), with the matching image lock and installed-package check;
-the published 1.0.7 engine requires Sonicprobe 0.3.66.
-The published 1.0.7 packages/images and qualification evidence remain
-immutable. The next Atropos release still requires its own version identity,
-reviewed qualification and publication; a source merge does not replace 1.0.7.
+The service extra and source-built engine image use HTTPdis 0.8.2. The engine
+requires Sonicprobe 0.3.69. The image lock records the source archive and wheel
+hashes for both packages. Installed-package and container tests cover the
+updated development environment.
+
+The engine and client version declarations are unchanged. The published 1.0.7
+packages, images and qualification evidence retain their original dependency
+pins. A future release needs its own qualification and publication.
 
 ## 1.0.7 HTTPdis maintenance
 
