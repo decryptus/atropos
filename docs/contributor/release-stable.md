@@ -19,7 +19,7 @@ evidence and its public hash-only manifest before merging final sources.
 Seven PR workflows must pass on the exact reviewed head: engine, client, installed
 packages, Auton recovery, SQL servers, SQL TLS and Docker image acceptance. The package job builds both
 engine/client wheels from their source archives and verifies installed identities
-in independent environments on Python 3.11 and 3.12. The publisher downloads the
+in independent environments on Python 3.11, 3.12 and 3.14. The publisher downloads the
 exact Python 3.12 artifacts; it never rebuilds them for publication.
 
 Publication is explicit: dispatch `Publish reviewed stable release` on main with

@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        python: ['3.11', '3.12']
+        python: ['3.11', '3.12', '3.14']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -65,6 +65,8 @@ jobs:
             "$interpreter" -m unittest discover -s "$GITHUB_WORKSPACE/installed_tests/$role" -v 2>&1 | tee "$GITHUB_WORKSPACE/package-evidence/$role-tests.log"
           done
       - name: Exercise installed Bearer and Basic profiles against authenticated Auton
+        # auton and autond currently declare Requires-Python <3.14.
+        if: matrix.python != '3.14'
         working-directory: ${{ runner.temp }}
         run: |
           python -m venv "$RUNNER_TEMP/installed-autond"

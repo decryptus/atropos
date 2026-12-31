@@ -1,7 +1,7 @@
 # Installed distribution acceptance
 
 The `package.yml` workflow builds the engine and independent client on Python
-3.11 and 3.12. Each wheel is built from its source archive by `python -m build`,
+3.11, 3.12 and 3.14. Each wheel is built from its source archive by `python -m build`,
 then installed into a fresh environment. No registry publication occurs.
 
 | Environment | Installed candidate | Checks |
@@ -34,6 +34,9 @@ archives. Review those alongside the retained wheels and source archives.
 
 The client transport fixture is not an engine. The service case starts the actual
 installed API on loopback with disposable credentials and a synthetic `core.echo`
-workflow. These checks do not qualify remote TLS, other Python versions, SQL server
+workflow. The installed Bearer/Basic profile check against an authenticated
+Auton daemon runs on Python 3.11 and 3.12 only: `auton` and `autond` currently
+declare `Requires-Python <3.14`, so the optional `auton` extra cannot be installed
+on Python 3.14. These checks do not qualify remote TLS, other Python versions, SQL server
 backends, live Auton targets, notification delivery or site recovery. Their separate
 acceptance remains necessary. No service, release or deployed data is modified.
